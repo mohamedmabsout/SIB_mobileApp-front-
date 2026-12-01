@@ -1,16 +1,27 @@
-# sib_expense_app
+# Expense.SIB · Flutter app
 
-A Sib expense's App.
+Phone app for field staff. API: [SIB_mobileApp-back-](https://github.com/mohamedmabsout/SIB_mobileApp-back-).
 
-## Getting Started
+```mermaid
+flowchart LR
+  L[Login] --> R{Role}
+  R --> E[Employee dashboard<br/>tasks · daily log · expenses · leave]
+  R --> M[Manager dashboard<br/>projects · assignments · approvals · stock]
+  E --> Q[(Offline queue)]
+  Q -- network back --> API[Spring Boot API]
+  M --> API
+```
 
-This project is a starting point for a Flutter application.
+| Folder | What it holds |
+|---|---|
+| `lib/screens/` | 34 screens: dashboards, projects, tasks, clients, equipment, expenses, leave |
+| `lib/services/` | authentication, role guard |
+| `lib/models/` | data classes and the offline queue |
+| `lib/config/` | Dio HTTP client, environment |
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Create your own `.env`; never commit keys.
